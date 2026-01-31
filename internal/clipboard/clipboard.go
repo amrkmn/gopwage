@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/amrkmn/passage/internal/config"
+	"github.com/amrkmn/gopwage/internal/config"
 	"github.com/atotto/clipboard"
 )
 

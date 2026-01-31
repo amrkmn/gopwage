@@ -10,7 +10,7 @@ import (
 
 	"filippo.io/age"
 	"filippo.io/age/agessh"
-	"github.com/amrkmn/passage/internal/config"
+	"github.com/amrkmn/gopwage/internal/config"
 )
 
 // Crypto handles age encryption and decryption operations
@@ -162,14 +162,14 @@ func (c *Crypto) resolveRecipients(passPath string) ([]age.Recipient, error) {
 // identitiesToRecipients converts loaded X25519 identities to recipients
 func (c *Crypto) identitiesToRecipients() ([]age.Recipient, error) {
 	var recipients []age.Recipient
-	
+
 	for _, identity := range c.identities {
 		// Try to convert X25519 identity to recipient
 		if x25519Identity, ok := identity.(*age.X25519Identity); ok {
 			recipients = append(recipients, x25519Identity.Recipient())
 		}
 	}
-	
+
 	return recipients, nil
 }
 

@@ -5,19 +5,15 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
 
-	"github.com/amrkmn/passage/internal/config"
-	"github.com/amrkmn/passage/internal/crypto"
-	"github.com/go-git/go-git/v5"
-	"github.com/go-git/go-git/v5/plumbing/object"
+	"github.com/amrkmn/gopwage/internal/config"
+	"github.com/amrkmn/gopwage/internal/crypto"
 )
 
-// Store represents the password store
+// Store represents a password store
 type Store struct {
 	config *config.Config
 	crypto *crypto.Crypto
-	repo   *git.Repository
 }
 
 // New creates a new Store instance
@@ -32,49 +28,12 @@ func New(cfg *config.Config, crypto *crypto.Crypto) (*Store, error) {
 		return nil, fmt.Errorf("failed to create store directory: %w", err)
 	}
 
-	// Try to open git repository if it exists
-	repo, err := git.PlainOpen(cfg.PassageDir)
-	if err == nil {
-		s.repo = repo
-	}
-
 	return s, nil
-}
-
-// InitGit initializes a git repository in the store
-func (s *Store) InitGit() error {
-	repo, err := git.PlainInit(s.config.PassageDir, false)
-	if err != nil {
-		return fmt.Errorf("failed to initialize git repository: %w", err)
-	}
-
-	s.repo = repo
-
-	// Configure git to handle .age files
-	config, err := repo.Config()
-	if err != nil {
-		return fmt.Errorf("failed to get git config: %w", err)
-	}
-
-	config.Raw.Section("diff").Subsection("age").SetOption("binary", "true")
-	// Note: textconv requires shell script, we'll skip it for now
-	// Could be configured manually if needed
-
-	if err := repo.SetConfig(config); err != nil {
-		return fmt.Errorf("failed to set git config: %w", err)
-	}
-
-	return nil
-}
-
-// HasGit returns true if the store is a git repository
-func (s *Store) HasGit() bool {
-	return s.repo != nil
 }
 
 // GetPasswordPath returns the full file path for a password entry
 func (s *Store) GetPasswordPath(name string) string {
-	// Clean the path to prevent directory traversal
+	// Clean path to prevent directory traversal
 	name = filepath.Clean(name)
 	name = strings.TrimPrefix(name, "/")
 	name = strings.TrimPrefix(name, ".")
@@ -82,7 +41,7 @@ func (s *Store) GetPasswordPath(name string) string {
 	return filepath.Join(s.config.PassageDir, name+".age")
 }
 
-// List returns all password entries in the store
+// List returns all password entries in store
 func (s *Store) List(prefix string) ([]string, error) {
 	var passwords []string
 
@@ -125,7 +84,7 @@ func (s *Store) Exists(name string) bool {
 	return err == nil
 }
 
-// Insert adds a new password to the store
+// Insert adds a new password to store
 func (s *Store) Insert(name string, data []byte, force bool) error {
 	passPath := s.GetPasswordPath(name)
 
@@ -141,7 +100,7 @@ func (s *Store) Insert(name string, data []byte, force bool) error {
 		return fmt.Errorf("failed to encrypt password: %w", err)
 	}
 
-	return s.gitCommit(name, fmt.Sprintf("Add %s", name))
+	return nil
 }
 
 // Show retrieves and decrypts a password
@@ -154,7 +113,7 @@ func (s *Store) Show(name string) ([]byte, error) {
 	return s.crypto.DecryptFromFile(passPath)
 }
 
-// Remove deletes a password from the store
+// Remove deletes a password from store
 func (s *Store) Remove(name string, recursive bool) error {
 	passPath := s.GetPasswordPath(name)
 
@@ -177,7 +136,7 @@ func (s *Store) Remove(name string, recursive bool) error {
 		return fmt.Errorf("failed to remove password: %w", err)
 	}
 
-	return s.gitCommit(name, fmt.Sprintf("Remove %s", name))
+	return nil
 }
 
 // Move renames/moves a password
@@ -202,7 +161,7 @@ func (s *Store) Move(oldName, newName string, force bool) error {
 		return err
 	}
 
-	return s.gitCommit(newName, fmt.Sprintf("Rename %s to %s", oldName, newName))
+	return nil
 }
 
 // Copy copies a password
@@ -219,43 +178,4 @@ func (s *Store) Copy(oldName, newName string, force bool) error {
 
 	// Re-encrypt at new location (may have different recipients)
 	return s.Insert(newName, data, force)
-}
-
-// gitCommit commits changes to git if repository exists
-func (s *Store) gitCommit(name, message string) error {
-	if s.repo == nil {
-		return nil // No git repository, skip
-	}
-
-	worktree, err := s.repo.Worktree()
-	if err != nil {
-		return fmt.Errorf("failed to get worktree: %w", err)
-	}
-
-	// Stage the file
-	_, err = worktree.Add(name + ".age")
-	if err != nil {
-		// Try adding the directory or file
-		passPath := s.GetPasswordPath(name)
-		relPath, _ := filepath.Rel(s.config.PassageDir, passPath)
-		_, err = worktree.Add(relPath)
-		if err != nil {
-			return fmt.Errorf("failed to stage changes: %w", err)
-		}
-	}
-
-	// Commit
-	_, err = worktree.Commit(message, &git.CommitOptions{
-		Author: &object.Signature{
-			Name:  "Passage",
-			Email: "passage@local",
-			When:  time.Now(),
-		},
-	})
-
-	if err != nil {
-		return fmt.Errorf("failed to commit: %w", err)
-	}
-
-	return nil
 }

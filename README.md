@@ -1,127 +1,87 @@
-# gopwage (Go)
+# gopwage
 
-A Windows-compatible implementation of passage - a password manager using modern [age](https://age-encryption.org/) encryption.
-
-## Quick Start
-
-```bash
-# Build
-go build ./cmd/passage
-
-# Initialize (generates key + git repo)
-./passage init
-
-# Add a password
-./passage insert email/gmail
-
-# Show it
-./passage show email/gmail
-./passage show -c email/gmail  # Copy to clipboard
-```
-
-## Installation
-
-```bash
-go install github.com/amrkmn/passage/cmd/passage@latest
-```
-
-Or download the binary from releases.
-
-## Commands
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `init` | Generate age key and init git | `passage init` |
-| `show` | Display password | `passage show -c email/gmail` |
-| `insert` | Add password | `passage insert email/gmail` |
-| `generate` | Generate random password | `passage generate -c email/gmail` |
-| `ls` | List passwords | `passage ls email/` |
-| `rm` | Remove password | `passage rm email/gmail` |
-| `mv` | Rename/move | `passage mv old new` |
-| `cp` | Copy | `passage cp email/gmail backup/gmail` |
-| `git` | Run git commands | `passage git push` |
-| `version` | Show version | `passage version` |
-
-### Show Options
-```bash
-passage show email/gmail          # Print password
-passage show -c email/gmail       # Copy to clipboard (clears after 45s)
-passage show -q email/gmail       # Show as QR code
-passage show -c -l 2 email/gmail  # Copy line 2 (for 2FA)
-```
-
-### Generate Options
-```bash
-passage generate email/gmail      # Generate 25 char password
-passage generate -l 50 email/gmail # Generate 50 char
-passage generate -n email/gmail   # No symbols (alphanumeric only)
-passage generate -i email/gmail   # Update only first line
-```
-
-### Insert Options
-```bash
-passage insert email/gmail        # Hidden input
-passage insert -e email/gmail     # Echo input (visible)
-passage insert -m email/gmail     # Multi-line input
-passage insert -f email/gmail     # Force overwrite
-```
-
-## Configuration
-
-Set these environment variables:
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `PASSAGE_DIR` | `~/.passage/store` | Password store location |
-| `PASSAGE_IDENTITIES_FILE` | `~/.passage/identities` | Age key file |
-| `PASSWORD_STORE_CLIP_TIME` | `45` | Clipboard clear time (seconds) |
-| `PASSWORD_STORE_GENERATED_LENGTH` | `25` | Default password length |
-
-**Windows paths:** Uses `%USERPROFILE%\.passage\store`
-
-## File Structure
-
-```
-~/.passage/
-├── store/                 # Password store (git repo)
-│   ├── email/
-│   │   └── gmail.age
-│   └── work/
-│       └── github.age
-├── identities             # Your age private key
-└── extensions/            # Extensions
-```
-
-## Sharing Passwords
-
-Add recipients to `.age-recipients` files in your store:
-
-```bash
-# ~/.passage/store/team/.age-recipients
-age1ql3z7yy3m...  # Your key
-age1xyz...        # Coworker's key
-```
-
-Recipients files are hierarchical - put them in subdirectories for fine-grained access.
+A Go implementation of [passage](https://github.com/filoSottile/passage) - a password manager using modern [age](https://age-encryption.org/) encryption.
 
 ## Features
 
-- **Modern crypto**: Uses age instead of GPG
-- **Cross-platform**: Native Windows support
-- **Git integration**: Auto-commits all changes
-- **No dependencies**: Single binary
-- **Compatible**: Works with original passage stores
-- **QR codes**: For 2FA secrets
-- **Clipboard**: Auto-clears after timeout
+- **Windows-compatible**: Works on Windows, Linux, and macOS
+- **Git-integrated**: Automatically manages your password store with git
+- **Age encryption**: Uses modern age encryption (compatible with passage)
+- **Single binary**: No dependencies, just one executable
+- **Shell completion**: Auto-complete for commands, passwords, and flags
+- **Backward compatible**: Uses the same configuration and directory structure as passage
 
-## Building
+## Installation
+
+### From source
 
 ```bash
-git clone https://github.com/amrkmn/passage
-cd passage
-go build ./cmd/passage
+git clone https://github.com/amrkmn/gopwage.git
+cd gopwage
+go install
+```
+
+### Build
+
+```bash
+go build -o gopwage ./cmd/gopwage
+```
+
+## Usage
+
+Initialize a new password store:
+
+```bash
+gopwage init
+```
+
+Add a password:
+
+```bash
+gopwage insert mysite.com
+```
+
+Retrieve a password:
+
+```bash
+gopwage show mysite.com
+```
+
+Generate a random password:
+
+```bash
+gopwage generate mysite.com
+```
+
+List all passwords:
+
+```bash
+gopwage ls
+```
+
+## Backward Compatibility
+
+gopwage is backward compatible with [passage](https://github.com/filoSottile/passage):
+- Uses the same `PASSAGE_DIR` environment variable (defaults to `~/.passage`)
+- Compatible with the same age identities and recipients files
+- Can use existing passage password stores
+- Same command-line interface
+
+## Shell Completion
+
+Generate shell completion:
+
+```bash
+# Bash
+gopwage completion bash > /etc/bash_completion.d/gopwage
+
+# Zsh
+gopwage completion zsh > "${fpath[1]}/_gopwage"
+
+# Fish
+gopwage completion fish > ~/.config/fish/completions/gopwage.fish
 ```
 
 ## License
 
-GPL v3+ (same as original passage)
+MIT License - same as passage

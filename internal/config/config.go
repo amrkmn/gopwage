@@ -7,7 +7,7 @@ import (
 	"strconv"
 )
 
-// Config holds all configuration settings for passage
+// Config holds all configuration settings for gopwage
 type Config struct {
 	// Directories
 	PassageDir     string

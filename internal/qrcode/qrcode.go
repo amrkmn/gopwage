@@ -25,7 +25,7 @@ func Display(text string) error {
 // DisplayImage displays a QR code as an image (opens in default viewer)
 func DisplayImage(text string) error {
 	// Generate QR code to temp file
-	tmpFile, err := os.CreateTemp("", "passage-qr-*.png")
+	tmpFile, err := os.CreateTemp("", "gopwage-qr-*.png")
 	if err != nil {
 		return fmt.Errorf("failed to create temp file: %w", err)
 	}
