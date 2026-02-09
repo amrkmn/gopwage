@@ -8,30 +8,30 @@ func NewCompletionCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "completion [bash|zsh|fish|powershell]",
 		Short: "Generate shell completion script",
-		Long: `Generate shell completion script for gopwage.
+		Long: `Generate shell completion script for pwage.
 
 To load completions:
 
 Bash:
-  $ source <(gopwage completion bash)
+  $ source <(pwage completion bash)
   # To load completions for each session, execute once:
-  # Linux: gopwage completion bash > /etc/bash_completion.d/gopwage
-  # macOS: gopwage completion bash > $(brew --prefix)/etc/bash_completion.d/gopwage
+  # Linux: pwage completion bash > /etc/bash_completion.d/pwage
+  # macOS: pwage completion bash > $(brew --prefix)/etc/bash_completion.d/pwage
 
 Zsh:
-  $ source <(gopwage completion zsh)
+  $ source <(pwage completion zsh)
   # To load completions for each session, execute once:
-  # $ gopwage completion zsh > "${fpath[1]}/_gopwage"
+  # $ pwage completion zsh > "${fpath[1]}/_pwage"
 
 Fish:
-  $ gopwage completion fish | source
+  $ pwage completion fish | source
   # To load completions for each session, execute once:
-  # $ gopwage completion fish > ~/.config/fish/completions/gopwage.fish
+  # $ pwage completion fish > ~/.config/fish/completions/pwage.fish
 
 PowerShell:
-  $ gopwage completion powershell | Out-String | Invoke-Expression
+  $ pwage completion powershell | Out-String | Invoke-Expression
   # To load completions for every new session, run:
-  # $ gopwage completion powershell > gopwage.ps1
+  # $ pwage completion powershell > pwage.ps1
   # and source it from your PowerShell profile.
 `,
 		DisableFlagsInUseLine: true,

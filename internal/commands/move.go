@@ -9,11 +9,10 @@ func NewMoveCmd() *cobra.Command {
 	var force bool
 
 	cmd := &cobra.Command{
-		Use:               "move [old] [new]",
-		Aliases:           []string{"mv", "rename"},
-		Short:             "Move/rename a password",
-		Args:              cobra.ExactArgs(2),
-		ValidArgsFunction: completeFirstArgPasswords,
+		Use:     "move [old] [new]",
+		Aliases: []string{"mv", "rename"},
+		Short:   "Move/rename a password",
+		Args:    cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			oldName := args[0]
 			newName := args[1]

@@ -10,7 +10,7 @@ import (
 
 	"filippo.io/age"
 	"filippo.io/age/agessh"
-	"github.com/amrkmn/gopwage/internal/config"
+	"github.com/amrkmn/pwage/internal/config"
 )
 
 // Crypto handles age encryption and decryption operations

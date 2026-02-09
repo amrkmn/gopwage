@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/amrkmn/gopwage/internal/config"
-	"github.com/amrkmn/gopwage/internal/crypto"
+	"github.com/amrkmn/pwage/internal/config"
+	"github.com/amrkmn/pwage/internal/crypto"
 )
 
 // Store represents a password store

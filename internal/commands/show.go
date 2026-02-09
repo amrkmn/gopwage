@@ -2,7 +2,6 @@ package commands
 
 import (
 	"fmt"
-	"github.com/amrkmn/gopwage/internal/qrcode"
 	"github.com/spf13/cobra"
 	"strings"
 )
@@ -10,15 +9,14 @@ import (
 func NewShowCmd() *cobra.Command {
 	var (
 		clipFlag   bool
-		qrFlag     bool
 		lineNumber int
 	)
 
 	cmd := &cobra.Command{
-		Use:               "show [name]",
-		Short:             "Show a password",
-		Args:              cobra.ExactArgs(1),
-		ValidArgsFunction: completePasswords,
+		Use:     "show [name]",
+		Short:   "Show a password",
+		Aliases: []string{"s"},
+		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			name := args[0]
 
@@ -44,10 +42,6 @@ func NewShowCmd() *cobra.Command {
 				return clipInst.Copy(output)
 			}
 
-			if qrFlag {
-				return qrcode.Display(output)
-			}
-
 			fmt.Print(string(data))
 			if !strings.HasSuffix(string(data), "\n") {
 				fmt.Println()
@@ -57,7 +51,6 @@ func NewShowCmd() *cobra.Command {
 	}
 
 	cmd.Flags().BoolVarP(&clipFlag, "clip", "c", false, "Copy to clipboard")
-	cmd.Flags().BoolVarP(&qrFlag, "qrcode", "q", false, "Show as QR code")
 	cmd.Flags().IntVarP(&lineNumber, "line", "l", 1, "Line number to copy/show")
 
 	return cmd

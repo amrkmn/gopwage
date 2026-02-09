@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/amrkmn/gopwage/internal/commands"
+	"github.com/amrkmn/pwage/internal/commands"
 )
 
 func main() {

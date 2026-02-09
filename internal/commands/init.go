@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"filippo.io/age"
-	"github.com/amrkmn/gopwage/internal/config"
+	"github.com/amrkmn/pwage/internal/config"
 	"github.com/spf13/cobra"
 )
 

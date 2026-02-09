@@ -9,10 +9,10 @@ import (
 
 func NewEditCmd() *cobra.Command {
 	cmd := &cobra.Command{
-		Use:               "edit [name]",
-		Short:             "Edit a password with $EDITOR",
-		Args:              cobra.ExactArgs(1),
-		ValidArgsFunction: completePasswords,
+		Use:     "edit [name]",
+		Short:   "Edit a password with $EDITOR",
+		Aliases: []string{"e"},
+		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			name := args[0]
 

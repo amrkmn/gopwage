@@ -8,10 +8,10 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/amrkmn/gopwage/internal/clipboard"
-	"github.com/amrkmn/gopwage/internal/config"
-	"github.com/amrkmn/gopwage/internal/crypto"
-	"github.com/amrkmn/gopwage/internal/store"
+	"github.com/amrkmn/pwage/internal/clipboard"
+	"github.com/amrkmn/pwage/internal/config"
+	"github.com/amrkmn/pwage/internal/crypto"
+	"github.com/amrkmn/pwage/internal/store"
 	"github.com/fatih/color"
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
@@ -76,13 +76,14 @@ func completePasswords(cmd *cobra.Command, args []string, toComplete string) ([]
 	completions := []string{}
 	completions = addPasswords(toComplete, completions)
 
-	return completions, cobra.ShellCompDirectiveNoFileComp
+	compLogf("completePasswords returning ShellCompDirectiveDefault")
+	return completions, cobra.ShellCompDirectiveDefault
 }
 
 func completeFirstArgPasswords(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
-	// Only complete the first argument
+	// Only complete passwords
 	if len(args) > 0 {
-		return nil, cobra.ShellCompDirectiveNoFileComp
+		return nil, cobra.ShellCompDirectiveDefault
 	}
 	return completePasswords(cmd, args, toComplete)
 }

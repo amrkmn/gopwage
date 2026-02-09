@@ -12,11 +12,10 @@ func NewRemoveCmd() *cobra.Command {
 	)
 
 	cmd := &cobra.Command{
-		Use:               "remove [name]",
-		Aliases:           []string{"rm", "delete"},
-		Short:             "Remove a password",
-		Args:              cobra.ExactArgs(1),
-		ValidArgsFunction: completePasswords,
+		Use:     "remove [name]",
+		Aliases: []string{"rm", "delete"},
+		Short:   "Remove a password",
+		Args:    cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			name := args[0]
 

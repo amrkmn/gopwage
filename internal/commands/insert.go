@@ -18,6 +18,7 @@ func NewInsertCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:               "insert [name]",
 		Short:             "Insert a new password",
+		Aliases:           []string{"i"},
 		Args:              cobra.ExactArgs(1),
 		ValidArgsFunction: completePasswords,
 		RunE: func(cmd *cobra.Command, args []string) error {

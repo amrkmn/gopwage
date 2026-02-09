@@ -1,4 +1,4 @@
-# gopwage
+# pwage
 
 A Go implementation of [passage](https://github.com/filoSottile/passage) - a password manager using modern [age](https://age-encryption.org/) encryption.
 
@@ -16,15 +16,15 @@ A Go implementation of [passage](https://github.com/filoSottile/passage) - a pas
 ### From source
 
 ```bash
-git clone https://github.com/amrkmn/gopwage.git
-cd gopwage
+git clone https://github.com/amrkmn/pwage.git
+cd pwage
 go install
 ```
 
 ### Build
 
 ```bash
-go build -o gopwage ./cmd/gopwage
+go build -o pwage ./cmd/pwage
 ```
 
 ## Usage
@@ -32,31 +32,31 @@ go build -o gopwage ./cmd/gopwage
 Initialize a new password store:
 
 ```bash
-gopwage init
+pwage init
 ```
 
 Add a password:
 
 ```bash
-gopwage insert mysite.com
+pwage insert mysite.com
 ```
 
 Retrieve a password:
 
 ```bash
-gopwage show mysite.com
+pwage show mysite.com
 ```
 
 Generate a random password:
 
 ```bash
-gopwage generate mysite.com
+pwage generate mysite.com
 ```
 
 List all passwords:
 
 ```bash
-gopwage ls
+pwage ls
 ```
 
 ## Backward Compatibility
@@ -73,13 +73,13 @@ Generate shell completion:
 
 ```bash
 # Bash
-gopwage completion bash > /etc/bash_completion.d/gopwage
+pwage completion bash > /etc/bash_completion.d/pwage
 
 # Zsh
-gopwage completion zsh > "${fpath[1]}/_gopwage"
+pwage completion zsh > "${fpath[1]}/_pwage"
 
 # Fish
-gopwage completion fish > ~/.config/fish/completions/gopwage.fish
+pwage completion fish > ~/.config/fish/completions/pwage.fish
 ```
 
 ## License

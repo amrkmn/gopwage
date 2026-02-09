@@ -9,11 +9,10 @@ func NewCopyCmd() *cobra.Command {
 	var force bool
 
 	cmd := &cobra.Command{
-		Use:               "copy [old] [new]",
-		Aliases:           []string{"cp"},
-		Short:             "Copy a password",
-		Args:              cobra.ExactArgs(2),
-		ValidArgsFunction: completeFirstArgPasswords,
+		Use:     "copy [old] [new]",
+		Aliases: []string{"cp"},
+		Short:   "Copy a password",
+		Args:    cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			oldName := args[0]
 			newName := args[1]

@@ -1,4 +1,4 @@
-module github.com/amrkmn/gopwage
+module github.com/amrkmn/pwage
 
 go 1.25.6
 
@@ -6,7 +6,6 @@ require (
 	filippo.io/age v1.3.1
 	github.com/atotto/clipboard v0.1.4
 	github.com/fatih/color v1.18.0
-	github.com/skip2/go-qrcode v0.0.0-20200617195104-da1b6568686e
 	github.com/spf13/cobra v1.10.2
 	golang.org/x/term v0.37.0
 )

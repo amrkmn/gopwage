@@ -19,6 +19,7 @@ func NewGenerateCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:               "generate [name]",
 		Short:             "Generate a random password",
+		Aliases:           []string{"g"},
 		Args:              cobra.ExactArgs(1),
 		ValidArgsFunction: completePasswords,
 		RunE: func(cmd *cobra.Command, args []string) error {
